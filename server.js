@@ -12,9 +12,12 @@ mongoose
   .then(() => {
     console.log("MongoDB connected (Local)");
 
-    app.listen(process.env.PORT_NO, () => {
-      console.log(`Server running on port ${process.env.PORT_NO}`);
-    });
+    const PORT = process.env.PORT || 9000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
   })
   .catch((err) => {
     console.error("MongoDB connection failed", err);
