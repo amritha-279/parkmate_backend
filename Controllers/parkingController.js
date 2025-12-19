@@ -5,13 +5,13 @@ exports.getAllParking = async (req, res) => {
   try {
     const { location } = req.params;
 
+    // If location exists → filter
     const filter = location ? { location } : {};
 
     const slots = await Parking.find(filter);
 
     res.status(200).json({
-      status: "Successful",
-      length: slots.length,
+      status: "Success",
       data: slots,
     });
   } catch (err) {
@@ -21,6 +21,7 @@ exports.getAllParking = async (req, res) => {
     });
   }
 };
+
 
 exports.bookParking = async (req, res) => {
   try {
